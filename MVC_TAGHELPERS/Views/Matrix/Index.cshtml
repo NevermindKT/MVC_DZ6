@@ -1,0 +1,60 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+@model MatrixViewModel
+
+<form asp-action="Index" method="post">
+    <div>
+        <label>Size:</label>
+        <select asp-for="Size">
+            <option value="2">2x2</option>
+            <option value="3">3x3</option>
+            <option value="4">4x4</option>
+        </select>
+    </div>
+
+    <div>
+        <label>Operation:</label>
+        <input type="radio" asp-for="Operation" value="Add" /> Complication
+        <input type="radio" asp-for="Operation" value="Multiply" /> Multiplication
+    </div>
+
+    <h3>Matrix A</h3>
+    @for (int i = 0; i < Model.Size; i++)
+    {
+        <div>
+            @for (int j = 0; j < Model.Size; j++)
+            {
+                <input type="number" name="MatrixA[@i][@j]" value="0" />
+            }
+        </div>
+    }
+
+    <h3>Matrix B</h3>
+    @for (int i = 0; i < Model.Size; i++)
+    {
+        <div>
+            @for (int j = 0; j < Model.Size; j++)
+            {
+                <input type="number" name="MatrixB[@i][@j]" value="0" />
+            }
+        </div>
+    }
+
+    <button type="submit">Submit</button>
+</form>
+
+@if (Model.Result != null)
+{
+    <h3>Result</h3>
+    @for (int i = 0; i < Model.Result.Count; i++)
+    {
+        <div>
+            @for (int j = 0; j < Model.Result[i].Count; j++)
+            {
+                @Model.Result[i][j]
+            }
+        </div>
+    }
+}
